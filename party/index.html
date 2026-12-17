@@ -37,6 +37,7 @@ small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
 main{padding:20px 0 40px}.res{background:var(--soft);border-radius:12px;padding:18px;margin-top:8px}
 details{margin-top:24px}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:800}
 .say{border:1.5px solid var(--line);border-radius:10px;padding:14px;margin:0 0 12px;user-select:all;-webkit-user-select:all}
+.rq{display:inline-block;background:#c8202e;color:#fff;font-size:13px;font-weight:600;line-height:1;padding:4px 7px;border-radius:6px;margin-left:2px}
 .own{display:flex;gap:8px;margin-bottom:20px}.own input{flex:1;font:inherit;font-size:16px;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
 .send{position:sticky;bottom:0;background:var(--paper);padding:8px 0 12px;margin-bottom:12px;border-top:1px solid var(--line);z-index:1}.send p{font-size:14px;font-weight:600;margin-bottom:6px;text-align:center}.send .go{min-height:50px;font-size:17px}.go:disabled{opacity:.6}
 .go{width:100%;background:#b71f2b;color:#fff;border:0;font-weight:800}
@@ -44,15 +45,15 @@ details{margin-top:24px}summary{cursor:pointer;min-height:44px;padding:10px 0;fo
 <header class="top"><div class="snow" aria-hidden="true"></div>
 <svg class="lights" viewBox="0 0 400 46" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M-10 4Q45 38 100 8T200 8T300 8T410 4" fill="none" stroke="#072a20" stroke-width="2.5"/><circle cx="20" cy="18" r="5.5" fill="#ffd25e"/><circle cx="58" cy="25" r="5.5" fill="#ff5a5f"/><circle cx="118" cy="4" r="5.5" fill="#fff"/><circle cx="150" cy="-1" r="5.5" fill="#ffd25e"/><circle cx="215" cy="18" r="5.5" fill="#ff5a5f"/><circle cx="250" cy="26" r="5.5" fill="#ffd25e"/><circle cx="286" cy="19" r="5.5" fill="#fff"/><circle cx="345" cy="3" r="5.5" fill="#ff5a5f"/><circle cx="385" cy="9" r="5.5" fill="#ffd25e"/></svg>
 <div class="in"><div class="hd"><div><h1>송년회 언제가 좋으세요?</h1>
-<p style="margin:6px 0 14px">가능하신 날을 모두 눌러 주세요.</p></div>
+<p style="margin:6px 0 14px">가능하신 날을 모두 눌러 주세요. <b class="rq">필수</b></p></div>
 <svg viewBox="0 0 104 112" aria-hidden="true"><path d="M45 92h14v20H45z" fill="#7a4a2b"/><path d="M52 14 80 50H70L92 76H78l18 22H8l18-22H12l22-26H24z" fill="#2f8f63"/><path d="M52 14 80 50H70L92 76H78l18 22H52z" fill="#23744f"/><path d="M52 14 66 32q-7 6-14 1-7 5-14-1zM24 50l6-8q9 8 20 4 12 5 24-4l6 8H70q-9 6-18 1-9 5-18-1zM12 76l8-9q14 9 30 4 18 6 34-4l8 9H78q-13 6-26 1-13 5-26-1z" fill="#fff"/><path d="m52 1 4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#ffd25e"/><g fill="#e23b44"><circle cx="43" cy="60" r="4.5"/><circle cx="72" cy="87" r="5"/><circle cx="28" cy="89" r="4.5"/></g><g fill="#ffd25e"><circle cx="62" cy="62" r="4"/><circle cx="50" cy="86" r="4.5"/></g></svg></div>
 <div class="cal"><div class="grid" id="grid"></div><p class="note" style="padding:10px 4px 0">숫자 아래는 그날을 고르신 인원입니다.</p></div>
 </div></header>
 <main><div class="in">
-<p class="lab" id="lt">몇 시가 편하세요?</p><div class="row" id="start_time" role="group" aria-labelledby="lt"></div>
-<p class="lab" id="lf">어떤 음식이 좋으세요? <span class="note" style="font-weight:400">여러 개 고르셔도 됩니다</span></p><div class="row" id="foods" role="group" aria-labelledby="lf" style="margin-bottom:8px"></div>
+<p class="lab" id="lt">몇 시가 편하세요? <b class="rq">필수</b></p><div class="row" id="start_time" role="group" aria-labelledby="lt"></div>
+<p class="lab" id="lf">어떤 음식이 좋으세요? <span class="note" style="font-weight:400">선택 · 여러 개 가능</span></p><div class="row" id="foods" role="group" aria-labelledby="lf" style="margin-bottom:8px"></div>
 <form class="own" data-f="foods"><input id="dish" maxlength="20" autocomplete="off" aria-label="다른 음식 직접 입력" placeholder="보기에 없으면 직접 입력"><button>추가</button></form>
-<p class="lab" id="la">원하시는 지역이 있으세요? <span class="note" style="font-weight:400">안 고르셔도 됩니다</span></p><div class="row" id="area" role="group" aria-labelledby="la" style="margin-bottom:8px"></div>
+<p class="lab" id="la">원하시는 지역이 있으세요? <span class="note" style="font-weight:400">선택</span></p><div class="row" id="area" role="group" aria-labelledby="la" style="margin-bottom:8px"></div>
 <form class="own" data-f="area"><input id="place" maxlength="20" autocomplete="off" aria-label="다른 지역 직접 입력" placeholder="보기에 없으면 직접 입력"><button>추가</button></form>
 <div class="send"><p id="msg" role="status">불러오는 중입니다.</p><button class="go" id="send">제출하기</button></div>
 <div class="res"><h2 id="best">&nbsp;</h2><p id="why"></p></div>
@@ -105,11 +106,12 @@ async function load(){
   const m=j.find(r=>r.mine);if(m&&!dirty)draft={...m,days:[...m.days],foods:[...m.foods]};if(first)status();draw();
  }catch{$('msg').dataset.err=1;say('연결이 안 됩니다. 잠시 후 자동으로 다시 시도합니다.')}
 }
-function status(){const sent=rows?.some(r=>r.mine&&r.days.length);$('send').textContent=sent?'다시 제출하기':'제출하기';say(dirty?'아직 제출 전입니다.':sent?'제출하셨습니다. 바꾸시려면 고치고 다시 제출해 주세요.':'다 고르신 뒤 제출해 주세요.')}
+function status(){const sent=rows?.some(r=>r.mine&&r.days.length);$('send').textContent=sent?'다시 제출하기':'제출하기';say(dirty?'아직 제출 전입니다.':sent?'제출하셨습니다. 바꾸시려면 고치고 다시 제출해 주세요.':'날짜와 시간은 필수, 나머지는 선택입니다.')}
 async function send(){
  if(busy)return;if(!rows){say('아직 불러오는 중입니다.');return}
  for(const f of document.querySelectorAll('.own'))add(f);
- if(!draft.days.length){say('가능하신 날을 하나 이상 골라 주세요.');return}
+ if(!draft.days.length){say('가능하신 날을 하나 이상 골라 주세요.');$('grid').scrollIntoView({block:'center'});return}
+ if(!draft.start_time){say('시간을 골라 주세요.');$('start_time').scrollIntoView({block:'center'});return}
  busy=true;$('send').disabled=true;say('제출하는 중입니다.');const{days,start_time,area,foods}=draft;let ok=false;
  try{await rpc('save',{p_voter:me,p_days:days,p_start_time:start_time,p_area:area,p_foods:foods});ok=true}catch{}
  busy=false;$('send').disabled=false;ver++;
