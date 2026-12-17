@@ -70,15 +70,15 @@ function draw(){
   b.setAttribute('aria-pressed',!!r&&(k==='days'?r.days.includes(v):r[k]===v));
   const n=(rows||[]).filter(x=>k==='days'?x.days.includes(v):x[k]===v).length;
   b.parentNode.classList.toggle('all',k==='days'&&n>=N);
-  (k==='days'?b.parentNode:b).querySelector('small').textContent=n?n+'명':'';}
+  (k==='days'?b.parentNode:b).querySelector('small').textContent=n?n+'분':'';}
  if(!rows)return;
  const all=rows.filter(r=>r.days.length),miss=Math.max(0,N-all.length),cnt=D.map(([d])=>[d,rows.filter(r=>r.days.includes(d)).length]),top=Math.max(...cnt.map(c=>c[1]));
  $('adm').hidden=!!miss;
- if(miss){$('best').textContent=`${N}명 중 ${all.length}명이 답하셨습니다`;$('why').textContent='세 분이 모두 고르시면 여기에 결과가 나옵니다.';return}
+ if(miss){$('best').textContent=`${N}분 중 ${all.length}분이 답하셨습니다`;$('why').textContent='모두 고르시면 가장 빠른 날, 가장 늦은 시간으로 정해집니다.';return}
  const best=cnt.find(c=>c[1]===top)[0],time=T[Math.max(...all.map(r=>T.indexOf(r.start_time)))]||'7시';
  const ac=A.slice(0,3).map(a=>[a,all.filter(r=>r.area===a).length]),hi=Math.max(...ac.map(c=>c[1])),tie=hi?ac.filter(c=>c[1]===hi):[ac[0]],area=tie[0][0];
  $('best').textContent=`${day(best)} 저녁 ${time}, ${area}`;
- $('why').textContent=(top>=all.length?'세 분 모두 가능한 날 중 가장 빠릅니다.':`세 분 모두 가능한 날이 없어 ${top}명이 가능한 날로 골랐습니다.`)+(tie.length>1?` 지역은 ${tie.map(c=>c[0]).join(', ')} 동점입니다.`:'');
+ $('why').textContent=(top>=all.length?'세 분 모두 가능한 날 중 가장 빠릅니다.':`세 분 모두 가능한 날이 없어 ${top}분이 가능한 날 중 가장 빠른 날로 골랐습니다.`)+(new Set(all.map(r=>r.start_time).filter(Boolean)).size>1?' 시간은 가장 늦은 시간에 맞췄습니다.':'')+(tie.length>1?` 지역은 ${tie.map(c=>c[0]).join(', ')} 동점입니다.`:'');
  const party=best.startsWith('1/')?'신년회':'송년회';
  $('say').textContent=top>=all.length?`선배님들, ${party}는 ${day(best)} 저녁 ${time}, ${area}에서 하겠습니다. 식당은 예약하고 다시 말씀드리겠습니다.`:`선배님들, ${day(best)} 저녁 ${time}, ${area} 쪽으로 어떠신가요? 어려우신 분은 말씀 부탁드립니다.`;
 }
