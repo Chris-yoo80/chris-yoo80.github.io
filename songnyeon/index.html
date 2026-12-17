@@ -46,7 +46,8 @@ details{margin-top:24px}summary{cursor:pointer;min-height:44px;padding:10px 0;fo
 </div></header>
 <main><div class="in">
 <p class="lab" id="lt">몇 시가 편하세요?</p><div class="row" id="start_time" role="group" aria-labelledby="lt"></div>
-<p class="lab" id="la">어느 지역이 좋으세요?</p><div class="row" id="area" role="group" aria-labelledby="la"></div>
+<p class="lab" id="la">원하시는 지역이 있으세요? <span class="note" style="font-weight:400">안 고르셔도 됩니다</span></p><div class="row" id="area" role="group" aria-labelledby="la" style="margin-bottom:8px"></div>
+<form id="own" style="display:flex;gap:8px;margin-bottom:20px"><input id="place" maxlength="20" autocomplete="off" aria-label="다른 지역 직접 입력" placeholder="보기에 없으면 직접 입력" style="flex:1;font:inherit;font-size:16px;color:inherit;background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px"><button>추가</button></form>
 <div class="res"><h2 id="best">&nbsp;</h2><p id="why"></p></div>
 <details id="adm" hidden><summary>총무용 안내 문구</summary><p class="say" id="say"></p><button class="go" id="copy">안내 문구 복사하기</button><p class="msg" id="cm" role="status"></p></details>
 </div></main>
@@ -66,6 +67,9 @@ $('area').innerHTML=A.map(v=>mk('area',v,v+'<small></small>')).join('');
 $('grid').innerHTML='<div class="mon">2026년 12월</div>'+['월','화','수','목','금'].map(x=>`<div class="wd">${x}</div>`).join('')+[[12,[21,22,23,24,25,28,29,30,31]],[1,[4,5,6,7,8]]].map(([m,a])=>(m===1?'<div class="mon">2027년 1월</div>':'')+a.map(n=>{const d=D.find(x=>x[0]===m+'/'+n);return d?`<div class="d">${mk('days',d[0],n,`${m}월 ${n}일 ${d[1]}요일`)}<small></small></div>`:`<div class="d"><b aria-hidden="true">${n}</b></div>`}).join('')).join('');
 const mine=()=>rows?.find(r=>r.mine);
 function draw(){
+ const ex=[...new Set((rows||[]).map(r=>r.area).filter(a=>a&&!A.includes(a)))];
+ for(const b of [...$('area').children])if(!A.includes(b.dataset.v)&&!ex.includes(b.dataset.v))b.remove();
+ for(const a of ex)if(![...$('area').children].some(b=>b.dataset.v===a)){const b=document.createElement('button');b.dataset.k='area';b.dataset.v=a;b.style.overflowWrap='anywhere';b.append(a,document.createElement('small'));$('area').append(b)}
  for(const b of document.querySelectorAll('[data-k]')){const{k,v}=b.dataset,r=mine();
   b.setAttribute('aria-pressed',!!r&&(k==='days'?r.days.includes(v):r[k]===v));
   const n=(rows||[]).filter(x=>k==='days'?x.days.includes(v):x[k]===v).length;
@@ -76,9 +80,9 @@ function draw(){
  $('adm').hidden=!!miss;
  if(miss){$('best').textContent=`${N}분 중 ${all.length}분이 답하셨습니다`;$('why').textContent='모두 고르시면 가장 빠른 날, 가장 늦은 시간으로 정해집니다.';return}
  const best=cnt.find(c=>c[1]===top)[0],time=T[Math.max(...all.map(r=>T.indexOf(r.start_time)))]||'7시';
- const ac=A.slice(0,3).map(a=>[a,all.filter(r=>r.area===a).length]),hi=Math.max(...ac.map(c=>c[1])),tie=hi?ac.filter(c=>c[1]===hi):[ac[0]],area=tie[0][0];
+ const ac=[...A.slice(0,3),...ex].map(a=>[a,all.filter(r=>r.area===a).length]),hi=Math.max(...ac.map(c=>c[1])),tie=hi?ac.filter(c=>c[1]===hi):[ac[0]],area=tie[0][0];
  $('best').textContent=`${day(best)} 저녁 ${time}, ${area}`;
- $('why').textContent=(top>=all.length?'세 분 모두 가능한 날 중 가장 빠릅니다.':`세 분 모두 가능한 날이 없어 ${top}분이 가능한 날 중 가장 빠른 날로 골랐습니다.`)+(new Set(all.map(r=>r.start_time).filter(Boolean)).size>1?' 시간은 가장 늦은 시간에 맞췄습니다.':'')+(tie.length>1?` 지역은 ${tie.map(c=>c[0]).join(', ')} 동점입니다.`:'');
+ $('why').textContent=(top>=all.length?'세 분 모두 가능한 날 중 가장 빠릅니다.':`세 분 모두 가능한 날이 없어 ${top}분이 가능한 날 중 가장 빠른 날로 골랐습니다.`)+(new Set(all.map(r=>r.start_time).filter(Boolean)).size>1?' 시간은 가장 늦은 시간에 맞췄습니다.':'')+(!hi?' 지역을 고르신 분이 없어 사당·이수로 잡았습니다.':tie.length>1?` 지역은 ${tie.map(c=>c[0]).join(', ')} 동점입니다.`:'');
  const party=best.startsWith('1/')?'신년회':'송년회';
  $('say').textContent=top>=all.length?`선배님들, ${party}는 ${day(best)} 저녁 ${time}, ${area}에서 하겠습니다. 식당은 예약하고 다시 말씀드리겠습니다.`:`선배님들, ${day(best)} 저녁 ${time}, ${area} 쪽으로 어떠신가요? 어려우신 분은 말씀 부탁드립니다.`;
 }
@@ -95,11 +99,13 @@ async function push(){
   catch{dirty=true;say('저장이 안 됐습니다. 다시 시도하고 있습니다.');await new Promise(r=>setTimeout(r,3000))}}
  busy=false;ver++;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const{k,v}=b.dataset;
+function set(k,v,keep){
  if(!rows){say('아직 불러오는 중입니다.');return}
  if(!mine())rows.push({mine:true,days:[],start_time:null,area:null});
- const r=mine();if(k==='days')r.days=D.map(d=>d[0]).filter(d=>d===v?!r.days.includes(d):r.days.includes(d));else r[k]=r[k]===v?null:v;
- dirty=true;ver++;say('저장하는 중입니다.');draw();push()});
+ const r=mine();if(k==='days')r.days=D.map(d=>d[0]).filter(d=>d===v?!r.days.includes(d):r.days.includes(d));else r[k]=r[k]===v&&!keep?null:v;
+ dirty=true;ver++;say('저장하는 중입니다.');draw();push();return true}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)set(b.dataset.k,b.dataset.v)});
+$('own').onsubmit=e=>{e.preventDefault();const v=$('place').value.trim().replace(/\s+/g,' ');if(v&&set('area',v,true))$('place').value=''};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('say').textContent);$('cm').textContent='복사했습니다.'}catch{$('cm').textContent='위 문구를 길게 눌러 복사해 주세요.'}};
 draw();load();setInterval(()=>{if(!document.hidden)load()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }</script></body></html>
